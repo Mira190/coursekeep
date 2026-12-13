@@ -76,6 +76,9 @@ jobs:
         with:
           name: ${{ matrix.asset }}
           path: ${{ matrix.asset }}.zip
+          # (the publish job below takes it in the same run and the release keeps the zip; a 90-day copy here only
+          # counted against the account's Actions storage, about 145 MB a release)
+          retention-days: 1
 
   publish:
     needs: [version, build]
